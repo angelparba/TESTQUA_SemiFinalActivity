@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>UC Student Portal Login</h2>
+
+<label>Username:</label><br>
+<input type="text" id="user"><br><br>
+
+<label>Password:</label><br>
+<input type="password" id="pass"><br><br>
+
+<button onclick="login()">Login</button>
+
+<p id="output"></p>
+
+<script>
+let attempts = 0;
+
+function login() {
+    let u = document.getElementById("user").value;
+    let p = document.getElementById("pass").value;
+
+    if (u === "" || p === "") {
+        document.getElementById("output").innerText = "All fields are required.";
+        return;
+    }
+
+    if (p.length < 8) {
+        document.getElementById("output").innerText = "Password must be at least 8 characters.";
+        return;
+    }
+
+    if (u === "Angel" && p === "CorrectPass123") {
+        document.getElementById("output").innerText = "Login successful!";
+        return;
+    }
+
+    attempts++;
+    if (attempts >= 3) {
+        document.getElementById("output").innerText = "Your account is locked. Contact administrator.";
+        return;
+    }
+
+    document.getElementById("output").innerText = "Invalid login credentials.";
+}
+</script>
+</body>
+</html>
